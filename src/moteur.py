@@ -36,7 +36,7 @@ import win32ui
 from PIL import Image, ImageWin
 from zeroconf import IPVersion, ServiceInfo, Zeroconf
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 
 # ---------------------------------------------------------------------------
 # État global
