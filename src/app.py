@@ -6,7 +6,7 @@ et masquer le logiciel dans la zone de notification de Windows.
 
 Options :
   --minimise        démarre caché dans la zone de notification (lancement automatique)
-  --lang fr|en      force la langue de l'interface
+  --lang CODE       force la langue de l'interface (fr, en, de, es, it, pt, zh, ja, ar)
   --port N          port IPP (défaut 631)
   --config FICHIER  fichier de réglages (défaut : %APPDATA%\\USB-AirPrint\\config.json)
 """
@@ -75,6 +75,7 @@ TEXTES = {
         "tray_hint": "USB AirPrint continue de fonctionner ici.",
         "on": "actif",
         "off": "arrêté",
+        "pages": "{} p.",
     },
     "en": {
         "st_on": "Sharing on — visible on iPhone, iPad, Mac and Android",
@@ -102,13 +103,244 @@ TEXTES = {
         "tray_hint": "USB AirPrint keeps running here.",
         "on": "on",
         "off": "off",
+        "pages": "{} p.",
+    },
+    "de": {
+        "st_on": "Freigabe aktiv – sichtbar auf iPhone, iPad, Mac und Android",
+        "st_off": "Freigabe beendet",
+        "st_wait": "Warte auf Netzwerk…",
+        "st_starting": "Wird gestartet…",
+        "st_err": "Fehler: {}",
+        "printer": "Drucker",
+        "name": "Auf Telefonen angezeigter Name",
+        "start": "Freigabe starten",
+        "stop": "Freigabe beenden",
+        "jobs": "Letzte Aufträge",
+        "cols": ("Zeit", "Dokument", "Gerät", "Status"),
+        "states": {3: "Wartend", 4: "Empfange…", 5: "Drucke…", 7: "Abgebrochen", 8: "Fehler", 9: "Gedruckt"},
+        "autostart": "Mit Windows starten",
+        "totray": "Beim Schließen im Infobereich weiterlaufen",
+        "hide": "In den Infobereich minimieren",
+        "open": "Öffnen",
+        "quit": "Beenden",
+        "color": "Farbe",
+        "mono": "Schwarzweiß",
+        "duplex": "Beidseitig",
+        "port_busy": "Port {} wird bereits verwendet (möglicherweise läuft schon ein anderer Druckserver)",
+        "no_printer": "kein Drucker installiert",
+        "tray_hint": "USB AirPrint läuft hier weiter.",
+        "on": "aktiv",
+        "off": "beendet",
+        "pages": "{} S.",
+    },
+    "es": {
+        "st_on": "Compartiendo — visible en iPhone, iPad, Mac y Android",
+        "st_off": "Uso compartido detenido",
+        "st_wait": "Esperando la red…",
+        "st_starting": "Iniciando…",
+        "st_err": "Error: {}",
+        "printer": "Impresora",
+        "name": "Nombre visible en los teléfonos",
+        "start": "Empezar a compartir",
+        "stop": "Dejar de compartir",
+        "jobs": "Trabajos recientes",
+        "cols": ("Hora", "Documento", "Dispositivo", "Estado"),
+        "states": {3: "En espera", 4: "Recibiendo…", 5: "Imprimiendo…", 7: "Cancelado", 8: "Error", 9: "Impreso"},
+        "autostart": "Iniciar con Windows",
+        "totray": "Seguir en el área de notificación al cerrar",
+        "hide": "Ocultar en el área de notificación",
+        "open": "Abrir",
+        "quit": "Salir",
+        "color": "Color",
+        "mono": "Blanco y negro",
+        "duplex": "Doble cara",
+        "port_busy": "el puerto {} ya está en uso (puede que otro servidor de impresión esté en ejecución)",
+        "no_printer": "no hay ninguna impresora instalada",
+        "tray_hint": "USB AirPrint sigue funcionando aquí.",
+        "on": "activo",
+        "off": "detenido",
+        "pages": "{} pág.",
+    },
+    "it": {
+        "st_on": "Condivisione attiva — visibile su iPhone, iPad, Mac e Android",
+        "st_off": "Condivisione interrotta",
+        "st_wait": "In attesa della rete…",
+        "st_starting": "Avvio…",
+        "st_err": "Errore: {}",
+        "printer": "Stampante",
+        "name": "Nome visibile sui telefoni",
+        "start": "Avvia condivisione",
+        "stop": "Interrompi condivisione",
+        "jobs": "Lavori recenti",
+        "cols": ("Ora", "Documento", "Dispositivo", "Stato"),
+        "states": {3: "In attesa", 4: "Ricezione…", 5: "Stampa…", 7: "Annullato", 8: "Errore", 9: "Stampato"},
+        "autostart": "Avvia con Windows",
+        "totray": "Resta nell'area di notifica alla chiusura",
+        "hide": "Nascondi nell'area di notifica",
+        "open": "Apri",
+        "quit": "Esci",
+        "color": "Colore",
+        "mono": "Bianco e nero",
+        "duplex": "Fronte/retro",
+        "port_busy": "la porta {} è già in uso (forse è in esecuzione un altro server di stampa)",
+        "no_printer": "nessuna stampante installata",
+        "tray_hint": "USB AirPrint continua a funzionare qui.",
+        "on": "attiva",
+        "off": "interrotta",
+        "pages": "{} pag.",
+    },
+    "pt": {
+        "st_on": "Compartilhamento ativo — visível em iPhone, iPad, Mac e Android",
+        "st_off": "Compartilhamento parado",
+        "st_wait": "Aguardando a rede…",
+        "st_starting": "Iniciando…",
+        "st_err": "Erro: {}",
+        "printer": "Impressora",
+        "name": "Nome exibido nos celulares",
+        "start": "Iniciar compartilhamento",
+        "stop": "Parar compartilhamento",
+        "jobs": "Trabalhos recentes",
+        "cols": ("Hora", "Documento", "Dispositivo", "Status"),
+        "states": {3: "Na fila", 4: "Recebendo…", 5: "Imprimindo…", 7: "Cancelado", 8: "Erro", 9: "Impresso"},
+        "autostart": "Iniciar com o Windows",
+        "totray": "Manter na área de notificação ao fechar",
+        "hide": "Ocultar na área de notificação",
+        "open": "Abrir",
+        "quit": "Sair",
+        "color": "Colorida",
+        "mono": "Preto e branco",
+        "duplex": "Frente e verso",
+        "port_busy": "a porta {} já está em uso (talvez outro servidor de impressão esteja em execução)",
+        "no_printer": "nenhuma impressora instalada",
+        "tray_hint": "O USB AirPrint continua funcionando aqui.",
+        "on": "ativo",
+        "off": "parado",
+        "pages": "{} pág.",
+    },
+    "zh": {
+        "st_on": "共享已开启 — iPhone、iPad、Mac 和 Android 均可见",
+        "st_off": "共享已停止",
+        "st_wait": "正在等待网络…",
+        "st_starting": "正在启动…",
+        "st_err": "错误：{}",
+        "printer": "打印机",
+        "name": "在手机上显示的名称",
+        "start": "开始共享",
+        "stop": "停止共享",
+        "jobs": "最近的打印任务",
+        "cols": ("时间", "文档", "设备", "状态"),
+        "states": {3: "等待中", 4: "正在接收…", 5: "正在打印…", 7: "已取消", 8: "错误", 9: "已打印"},
+        "autostart": "开机时启动",
+        "totray": "关闭窗口时保留在通知区域",
+        "hide": "隐藏到通知区域",
+        "open": "打开",
+        "quit": "退出",
+        "color": "彩色",
+        "mono": "黑白",
+        "duplex": "双面",
+        "port_busy": "端口 {} 已被占用（可能有其他打印服务器正在运行）",
+        "no_printer": "未安装打印机",
+        "tray_hint": "USB AirPrint 会在这里继续运行。",
+        "on": "已开启",
+        "off": "已停止",
+        "pages": "{} 页",
+    },
+    "ja": {
+        "st_on": "共有中 — iPhone、iPad、Mac、Android から利用できます",
+        "st_off": "共有を停止しました",
+        "st_wait": "ネットワークを待っています…",
+        "st_starting": "起動しています…",
+        "st_err": "エラー: {}",
+        "printer": "プリンター",
+        "name": "スマートフォンに表示される名前",
+        "start": "共有を開始",
+        "stop": "共有を停止",
+        "jobs": "最近のジョブ",
+        "cols": ("時刻", "ドキュメント", "デバイス", "状態"),
+        "states": {3: "待機中", 4: "受信中…", 5: "印刷中…", 7: "キャンセル", 8: "エラー", 9: "印刷済み"},
+        "autostart": "Windows の起動時に開始",
+        "totray": "閉じても通知領域で実行を続ける",
+        "hide": "通知領域に隠す",
+        "open": "開く",
+        "quit": "終了",
+        "color": "カラー",
+        "mono": "モノクロ",
+        "duplex": "両面",
+        "port_busy": "ポート {} は既に使用されています（別の印刷サーバーが動作している可能性があります）",
+        "no_printer": "プリンターがインストールされていません",
+        "tray_hint": "USB AirPrint はここで動作し続けます。",
+        "on": "共有中",
+        "off": "停止",
+        "pages": "{} ページ",
+    },
+    "ar": {
+        "st_on": "المشاركة مفعّلة — مرئية على iPhone وiPad وMac وAndroid",
+        "st_off": "المشاركة متوقفة",
+        "st_wait": "في انتظار الشبكة…",
+        "st_starting": "جارٍ البدء…",
+        "st_err": "خطأ: {}",
+        "printer": "الطابعة",
+        "name": "الاسم الظاهر على الهواتف",
+        "start": "بدء المشاركة",
+        "stop": "إيقاف المشاركة",
+        "jobs": "آخر مهام الطباعة",
+        "cols": ("الوقت", "المستند", "الجهاز", "الحالة"),
+        "states": {3: "قيد الانتظار", 4: "جارٍ الاستلام…", 5: "جارٍ الطباعة…", 7: "أُلغيت", 8: "خطأ", 9: "تمت الطباعة"},
+        "autostart": "التشغيل مع بدء Windows",
+        "totray": "البقاء في منطقة الإعلامات عند الإغلاق",
+        "hide": "إخفاء في منطقة الإعلامات",
+        "open": "فتح",
+        "quit": "خروج",
+        "color": "ألوان",
+        "mono": "أبيض وأسود",
+        "duplex": "على الوجهين",
+        "port_busy": "المنفذ {} مستخدم بالفعل (ربما يعمل خادم طباعة آخر)",
+        "no_printer": "لا توجد طابعة مثبتة",
+        "tray_hint": "يستمر USB AirPrint في العمل من هنا.",
+        "on": "مفعّلة",
+        "off": "متوقفة",
+        "pages": "{} صفحة",
     },
 }
+LANGUES = tuple(TEXTES)
+
+# Langue principale Windows (LANGID & 0x3FF) -> code de langue de l'interface
+LANGUES_WINDOWS = {0x0C: "fr", 0x09: "en", 0x07: "de", 0x0A: "es", 0x10: "it",
+                   0x16: "pt", 0x04: "zh", 0x11: "ja", 0x01: "ar"}
+CLE_APP = r"Software\USB-AirPrint"
+
+# Polices des interfaces Windows pour les langues que Segoe UI ne couvre pas
+POLICES = {"zh": "Microsoft YaHei UI", "ja": "Yu Gothic UI"}
+LANGUES_RTL = {"ar"}
+
+
+def sens_droite_gauche(textes):
+    """Entoure chaque texte d'une marque « droite à gauche » (RLE … PDF) pour que
+    les mots latins (Windows, iPhone…) se placent correctement dans une phrase arabe."""
+    if isinstance(textes, str):
+        return "‫" + textes + "‬"
+    if isinstance(textes, dict):
+        return {k: sens_droite_gauche(v) for k, v in textes.items()}
+    if isinstance(textes, tuple):
+        return tuple(sens_droite_gauche(v) for v in textes)
+    return textes
+
+
+def langue_installeur() -> str | None:
+    """Langue choisie dans l'installeur (écrite dans le registre), si elle existe."""
+    try:
+        with winreg.OpenKey(winreg.HKEY_CURRENT_USER, CLE_APP) as k:
+            code = str(winreg.QueryValueEx(k, "Langue")[0])
+    except OSError:
+        return None
+    code = {"ptbr": "pt"}.get(code, code)
+    return code if code in TEXTES else None
 
 
 def langue_systeme() -> str:
+    """Langue de Windows si elle est traduite, sinon l'anglais."""
     try:
-        return "fr" if ctypes.windll.kernel32.GetUserDefaultUILanguage() & 0x3FF == 0x0C else "en"
+        return LANGUES_WINDOWS.get(ctypes.windll.kernel32.GetUserDefaultUILanguage() & 0x3FF, "en")
     except Exception:  # noqa: BLE001
         return "en"
 
@@ -155,7 +387,10 @@ VERT, ORANGE = "#16a34a", "#d97706"
 class Application:
     def __init__(self, args):
         self.args = args
-        self.t = TEXTES[args.lang or langue_systeme()]
+        self.langue = args.lang or langue_installeur() or langue_systeme()
+        self.t = TEXTES[self.langue]
+        if self.langue in LANGUES_RTL:
+            self.t = sens_droite_gauche(self.t)
         self.fichier_config = Path(args.config) if args.config else DONNEES / "config.json"
         self.config = self.charger_config()
         self.service = moteur.Service()
@@ -202,21 +437,31 @@ class Application:
         self.fichier_config.write_text(json.dumps(self.config, ensure_ascii=False, indent=2), encoding="utf-8")
 
     # --- interface ----------------------------------------------------------
+    def police(self, taille: int, gras: bool = False) -> tuple:
+        """Police Windows adaptée à la langue (Segoe UI n'a pas les idéogrammes)."""
+        famille = POLICES.get(self.langue, "Segoe UI")
+        if gras:
+            return (famille + " Semibold", taille) if famille == "Segoe UI" else (famille, taille, "bold")
+        return (famille, taille)
+
     def construire(self):
         t = self.t
+        # Arabe : mise en page de droite à gauche
+        rtl = self.langue in LANGUES_RTL
+        debut, gauche, droite = ("e", "right", "left") if rtl else ("w", "left", "right")
         st = ttk.Style(self.root)
         try:
             st.theme_use("vista")
         except tk.TclError:
             pass
-        police = ("Segoe UI", 10)
+        police = self.police(10)
         for w in ("TFrame", "TLabel", "TCheckbutton"):
             st.configure(w, background=FOND, font=police)
-        st.configure("Petit.TLabel", foreground=GRIS, font=("Segoe UI", 9))
-        st.configure("Titre.TLabel", font=("Segoe UI Semibold", 16), foreground=TEXTE)
-        st.configure("Section.TLabel", font=("Segoe UI Semibold", 10), foreground=TEXTE)
-        st.configure("Treeview", font=("Segoe UI", 9), rowheight=24)
-        st.configure("Treeview.Heading", font=("Segoe UI", 9))
+        st.configure("Petit.TLabel", foreground=GRIS, font=self.police(9))
+        st.configure("Titre.TLabel", font=self.police(16, gras=True), foreground=TEXTE)
+        st.configure("Section.TLabel", font=self.police(10, gras=True), foreground=TEXTE)
+        st.configure("Treeview", font=self.police(9), rowheight=24)
+        st.configure("Treeview.Heading", font=self.police(9))
 
         cadre = ttk.Frame(self.root, padding=(22, 18, 22, 16))
         cadre.pack(fill="both", expand=True)
@@ -225,19 +470,19 @@ class Application:
         tete = ttk.Frame(cadre)
         tete.pack(fill="x")
         self.img_tete = ImageTk.PhotoImage(Image.open(BASE / "assets" / "icon.png").resize((48, 48), Image.LANCZOS))
-        ttk.Label(tete, image=self.img_tete).pack(side="left", padx=(0, 12))
+        ttk.Label(tete, image=self.img_tete).pack(side=gauche, padx=(12, 0) if rtl else (0, 12))
         bloc = ttk.Frame(tete)
-        bloc.pack(side="left", fill="x")
-        ttk.Label(bloc, text=NOM_APP, style="Titre.TLabel").pack(anchor="w")
+        bloc.pack(side=gauche, fill="x")
+        ttk.Label(bloc, text=NOM_APP, style="Titre.TLabel").pack(anchor=debut)
         ligne = ttk.Frame(bloc)
-        ligne.pack(anchor="w")
+        ligne.pack(anchor=debut)
         self.pastille = tk.Canvas(ligne, width=10, height=10, bg=FOND, highlightthickness=0)
-        self.pastille.pack(side="left", padx=(1, 6))
+        self.pastille.pack(side=gauche, padx=(6, 1) if rtl else (1, 6))
         self.lbl_etat = ttk.Label(ligne, text="", style="Petit.TLabel")
-        self.lbl_etat.pack(side="left")
+        self.lbl_etat.pack(side=gauche)
 
         # Imprimante
-        ttk.Label(cadre, text=t["printer"], style="Section.TLabel").pack(anchor="w", pady=(18, 4))
+        ttk.Label(cadre, text=t["printer"], style="Section.TLabel").pack(anchor=debut, pady=(18, 4))
         self.imprimantes = moteur.lister_imprimantes(physiques_seulement=False)
         choix = self.config.get("imprimante")
         if choix not in self.imprimantes:
@@ -248,10 +493,10 @@ class Application:
         self.cb.pack(fill="x")
         self.cb.bind("<<ComboboxSelected>>", lambda e: self.reglage_change())
         self.lbl_caps = ttk.Label(cadre, text="", style="Petit.TLabel")
-        self.lbl_caps.pack(anchor="w", pady=(3, 0))
+        self.lbl_caps.pack(anchor=debut, pady=(3, 0))
 
         # Nom
-        ttk.Label(cadre, text=t["name"], style="Section.TLabel").pack(anchor="w", pady=(12, 4))
+        ttk.Label(cadre, text=t["name"], style="Section.TLabel").pack(anchor=debut, pady=(12, 4))
         self.var_nom = tk.StringVar(value=self.config.get("nom") or choix)
         e = ttk.Entry(cadre, textvariable=self.var_nom, font=police)
         e.pack(fill="x")
@@ -259,18 +504,20 @@ class Application:
         e.bind("<FocusOut>", lambda ev: self.reglage_change())
 
         # Bouton principal
-        self.bouton = tk.Button(cadre, text="", font=("Segoe UI Semibold", 11), fg="white", bg=BLEU,
+        self.bouton = tk.Button(cadre, text="", font=self.police(11, gras=True), fg="white", bg=BLEU,
                                 activebackground=BLEU_FONCE, activeforeground="white", relief="flat",
                                 bd=0, cursor="hand2", pady=8, command=self.basculer)
         self.bouton.pack(fill="x", pady=(16, 4))
 
         # Derniers travaux
-        ttk.Label(cadre, text=t["jobs"], style="Section.TLabel").pack(anchor="w", pady=(12, 4))
+        ttk.Label(cadre, text=t["jobs"], style="Section.TLabel").pack(anchor=debut, pady=(12, 4))
         cols = ("heure", "doc", "app", "etat")
         self.arbre = ttk.Treeview(cadre, columns=cols, show="headings", height=5, selectmode="none")
         for c, titre, larg in zip(cols, t["cols"], (52, 175, 110, 118)):
-            self.arbre.heading(c, text=titre, anchor="w")
-            self.arbre.column(c, width=larg, anchor="w", stretch=(c == "doc"))
+            self.arbre.heading(c, text=titre, anchor=debut)
+            self.arbre.column(c, width=larg, anchor=debut, stretch=(c == "doc"))
+        if rtl:
+            self.arbre.configure(displaycolumns=cols[::-1])
         self.arbre.pack(fill="x")
 
         # Options
@@ -278,18 +525,18 @@ class Application:
         opts.pack(fill="x", pady=(14, 0))
         self.var_auto = tk.BooleanVar(value=demarrage_auto_actif())
         ttk.Checkbutton(opts, text=t["autostart"], variable=self.var_auto,
-                        command=self.basculer_demarrage_auto).pack(anchor="w")
+                        command=self.basculer_demarrage_auto).pack(anchor=debut)
         self.var_zone = tk.BooleanVar(value=self.config.get("fermer_vers_zone", True))
         ttk.Checkbutton(opts, text=t["totray"], variable=self.var_zone,
-                        command=self.basculer_zone).pack(anchor="w", pady=(2, 0))
+                        command=self.basculer_zone).pack(anchor=debut, pady=(2, 0))
 
         # Pied
         pied = ttk.Frame(cadre)
         pied.pack(fill="x", pady=(14, 0))
-        lien = tk.Label(pied, text=t["hide"], fg=BLEU, bg=FOND, cursor="hand2", font=("Segoe UI", 9, "underline"))
-        lien.pack(side="left")
+        lien = tk.Label(pied, text=t["hide"], fg=BLEU, bg=FOND, cursor="hand2", font=self.police(9) + ("underline",))
+        lien.pack(side=gauche)
         lien.bind("<Button-1>", lambda e: self.masquer())
-        ttk.Label(pied, text=f"v{moteur.VERSION}", style="Petit.TLabel").pack(side="right")
+        ttk.Label(pied, text=f"v{moteur.VERSION}", style="Petit.TLabel").pack(side=droite)
 
         self.root.update_idletasks()
         self.root.minsize(470, self.root.winfo_reqheight())
@@ -485,7 +732,7 @@ class Application:
         for x in liste:
             etat = self.t["states"][x.etat]
             if x.etat == 9 and x.pages:
-                etat += f" ({x.pages} p.)"
+                etat += f" ({self.t['pages'].format(x.pages)})"
             self.arbre.insert("", "end", values=(x.heure.strftime("%H:%M"), x.nom,
                                                  x.utilisateur if x.utilisateur != "?" else x.source, etat))
 
@@ -521,7 +768,7 @@ def configurer_journal():
 def main():
     ap = argparse.ArgumentParser(description=NOM_APP)
     ap.add_argument("--minimise", action="store_true")
-    ap.add_argument("--lang", choices=["fr", "en"])
+    ap.add_argument("--lang", choices=LANGUES)
     ap.add_argument("--port", type=int, default=631)
     ap.add_argument("--config", default="")
     ap.add_argument("--sortie-test", default="", help=argparse.SUPPRESS)

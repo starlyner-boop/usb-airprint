@@ -37,6 +37,7 @@ Votre imprimante n'a pas le Wi-Fi ? **USB AirPrint** transforme le PC Windows au
 - 🪟 **Fenêtre simple** : choix de l'imprimante, nom affiché sur les téléphones, derniers travaux.
 - 🔽 **Discret** : se cache dans la zone de notification (à côté de l'horloge) et peut se lancer avec Windows.
 - 🔁 **Robuste** : se réannonce tout seul si l'adresse IP du PC change.
+- 🌍 **9 langues** : français, anglais, allemand, espagnol, italien, portugais, chinois, japonais et arabe. La langue de Windows est détectée à l'installation, avec l'anglais par défaut si elle n'est pas traduite.
 
 ### Installation
 
@@ -94,6 +95,20 @@ Le recto-verso est proposé si le pilote le gère. Sur les imprimantes sans rect
 Le journal se trouve dans `%APPDATA%\USB-AirPrint\journal.log`.
 </details>
 
+### FAQ
+
+<details>
+<summary><b>Pourquoi ne pas utiliser CUPS ?</b></summary>
+
+[CUPS](https://openprinting.github.io/cups/) (avec Avahi) fait la même chose, mais seulement sous **Linux et macOS**, souvent sur un Raspberry Pi branché à l'imprimante. USB AirPrint vise le cas où l'imprimante est branchée sur un **PC Windows** :
+
+- pas de machine en plus à acheter ni à configurer ;
+- pas besoin de pilote Linux, souvent introuvable pour les imprimantes « Windows uniquement » : c'est **le pilote Windows déjà installé** qui imprime ;
+- un installeur et une fenêtre, au lieu de `cupsd.conf` et de la ligne de commande.
+
+Si vous avez déjà un serveur Linux allumé en permanence, CUPS est un très bon choix.
+</details>
+
 ### Comment ça marche
 
 ```
@@ -132,6 +147,7 @@ Your printer has no Wi-Fi? **USB AirPrint** turns the Windows PC it's plugged in
 - 🪟 **Simple window**: pick the printer, set the name shown on phones, see recent jobs.
 - 🔽 **Stays out of the way**: hides in the notification area (next to the clock) and can start with Windows.
 - 🔁 **Robust**: re-advertises itself if the PC's IP address changes.
+- 🌍 **9 languages**: English, French, German, Spanish, Italian, Portuguese, Chinese, Japanese and Arabic. The Windows language is detected at install time, falling back to English if it isn't translated.
 
 ### Installation
 
@@ -187,6 +203,20 @@ Two-sided printing is offered if the driver supports it. On printers without aut
 <summary><b>Log</b></summary>
 
 The log file is at `%APPDATA%\USB-AirPrint\journal.log`.
+</details>
+
+### FAQ
+
+<details>
+<summary><b>Why not just use CUPS?</b></summary>
+
+[CUPS](https://openprinting.github.io/cups/) (with Avahi) does the same job, but only on **Linux and macOS**, often on a Raspberry Pi plugged into the printer. USB AirPrint is for when the printer is plugged into a **Windows PC**:
+
+- no extra machine to buy or set up;
+- no Linux driver needed (often missing for "Windows-only" printers): **the Windows driver you already have** does the printing;
+- an installer and a window instead of `cupsd.conf` and the command line.
+
+If you already run a Linux server around the clock, CUPS is a great choice.
 </details>
 
 ### How it works
