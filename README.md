@@ -5,129 +5,19 @@
 <h1 align="center">USB AirPrint</h1>
 
 <p align="center">
-  <b>Rendez n'importe quelle imprimante USB visible sur iPhone, iPad, Mac et Android.</b><br>
-  <i>Make any USB printer show up on iPhone, iPad, Mac and Android.</i>
+  <b>Make any USB printer show up on iPhone, iPad, Mac and Android.</b><br>
+  <i>Rendez n'importe quelle imprimante USB visible sur iPhone, iPad, Mac et Android.</i>
 </p>
 
 <p align="center">
-  <a href="https://github.com/starlyner-boop/usb-airprint/releases/latest"><img src="https://img.shields.io/github/v/release/starlyner-boop/usb-airprint?label=T%C3%A9l%C3%A9charger%20%2F%20Download" alt="Release"></a>
+  <a href="https://github.com/starlyner-boop/usb-airprint/releases/latest"><img src="https://img.shields.io/github/v/release/starlyner-boop/usb-airprint?label=Download%20%2F%20T%C3%A9l%C3%A9charger" alt="Release"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT">
 </p>
 
 <p align="center">
-  <a href="#-français">🇫🇷 Français</a> · <a href="#-english">🇬🇧 English</a>
+  <a href="#-english">🇬🇧 English</a> · <a href="#-français">🇫🇷 Français</a>
 </p>
-
----
-
-## 🇫🇷 Français
-
-Votre imprimante n'a pas le Wi-Fi ? **USB AirPrint** transforme le PC Windows auquel elle est branchée en serveur d'impression. L'imprimante apparaît alors directement dans le menu **Imprimer** des iPhone et iPad (AirPrint), des Mac, et des téléphones Android (service d'impression par défaut / Mopria). Pas d'appli à installer sur les téléphones, pas de configuration.
-
-<p align="center">
-  <img src="docs/screenshots/app-fr.png" width="420" alt="Fenêtre de USB AirPrint">
-</p>
-
-### Fonctionnalités
-
-- 📱 **Visible sur iPhone, iPad, Mac et Android** : l'imprimante est annoncée sur le réseau comme une vraie imprimante AirPrint / Mopria.
-- 🖨️ **Fonctionne avec toutes les imprimantes** installées sur Windows (USB ou autre). La couleur, le recto-verso, les marges et la marque sont lus dans le pilote, sans aucun réglage.
-- 📄 **PDF, photos, pages web, documents** : tout ce que le téléphone sait imprimer (PDF, JPEG, PNG, raster Apple URF et PWG).
-- 🪟 **Fenêtre simple** : choix de l'imprimante, nom affiché sur les téléphones, derniers travaux.
-- 🔽 **Discret** : se cache dans la zone de notification (à côté de l'horloge) et peut se lancer avec Windows.
-- 🔁 **Robuste** : se réannonce tout seul si l'adresse IP du PC change.
-- 🌍 **9 langues** : français, anglais, allemand, espagnol, italien, portugais, chinois, japonais et arabe. La langue de Windows est détectée à l'installation, avec l'anglais par défaut si elle n'est pas traduite.
-
-### Installation
-
-1. Téléchargez **`USB-AirPrint-Setup-x.y.z.exe`** dans les [Releases](https://github.com/starlyner-boop/usb-airprint/releases/latest).
-2. Lancez-le. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur **Informations complémentaires → Exécuter quand même**. Le programme n'est pas signé numériquement, c'est normal pour un projet open source.
-3. Choisissez le dossier d'installation, puis les options :
-
-| Dossier d'installation | Options |
-|---|---|
-| <img src="docs/screenshots/setup-1-dossier-fr.png" width="400"> | <img src="docs/screenshots/setup-2-options-fr.png" width="400"> |
-
-- **Pare-feu Windows** : ouvre automatiquement les ports nécessaires (TCP 631 pour l'impression, UDP 5353 pour la découverte), uniquement sur les réseaux privés.
-- **Démarrage avec Windows** : USB AirPrint se lance caché dans la zone de notification.
-
-> Une version **portable** (`.zip`, sans installation) est aussi disponible. Dans ce cas, ouvrez le pare-feu vous-même (voir [Dépannage](#dépannage)).
-
-### Utilisation
-
-1. Dans USB AirPrint, vérifiez que la bonne imprimante est choisie et que le partage est **actif** (pastille verte).
-2. Sur le téléphone, connecté **au même réseau** : **Partager → Imprimer**, puis choisissez l'imprimante.
-   - **iPhone / iPad** : elle apparaît directement.
-   - **Android** : activez si besoin *Paramètres → Impression → Service d'impression par défaut*.
-3. Pour masquer la fenêtre, cliquez sur **Masquer dans la zone de notification** ou fermez-la simplement. Pour la rouvrir, faites un double-clic sur l'icône près de l'horloge (ouvrez la flèche **^** si elle est cachée).
-
-### Dépannage
-
-<details>
-<summary><b>L'imprimante n'apparaît pas sur le téléphone</b></summary>
-
-- Le PC et le téléphone doivent être sur le **même réseau** : pas de Wi-Fi « invité », et l'isolation des clients doit être désactivée sur la box.
-- Le réseau Windows doit être en **Réseau privé** : *Paramètres → Réseau et Internet → Propriétés*.
-- Si vous n'avez pas coché l'option pare-feu, exécutez dans PowerShell **en administrateur** :
-  ```powershell
-  New-NetFirewallRule -DisplayName "AirPrint IPP" -Direction Inbound -Protocol TCP -LocalPort 631 -Action Allow -Profile Private
-  New-NetFirewallRule -DisplayName "AirPrint mDNS" -Direction Inbound -Protocol UDP -LocalPort 5353 -Action Allow -Profile Private
-  ```
-- Désactivez puis réactivez le Wi-Fi du téléphone pour vider son cache.
-</details>
-
-<details>
-<summary><b>« Le port 631 est déjà utilisé »</b></summary>
-
-Un autre serveur d'impression tourne déjà sur le PC, par exemple une autre copie d'USB AirPrint ou un logiciel de partage d'imprimante. Fermez-le, puis cliquez sur **Démarrer le partage**.
-</details>
-
-<details>
-<summary><b>Recto-verso</b></summary>
-
-Le recto-verso est proposé si le pilote le gère. Sur les imprimantes sans recto-verso automatique, comme la HP LaserJet M28, le pilote peut demander de retourner les feuilles à la main.
-</details>
-
-<details>
-<summary><b>Journal</b></summary>
-
-Le journal se trouve dans `%APPDATA%\USB-AirPrint\journal.log`.
-</details>
-
-### FAQ
-
-<details>
-<summary><b>Pourquoi ne pas utiliser CUPS ?</b></summary>
-
-[CUPS](https://openprinting.github.io/cups/) (avec Avahi) fait la même chose, mais seulement sous **Linux et macOS**, souvent sur un Raspberry Pi branché à l'imprimante. USB AirPrint vise le cas où l'imprimante est branchée sur un **PC Windows** :
-
-- pas de machine en plus à acheter ni à configurer ;
-- pas besoin de pilote Linux, souvent introuvable pour les imprimantes « Windows uniquement » : c'est **le pilote Windows déjà installé** qui imprime ;
-- un installeur et une fenêtre, au lieu de `cupsd.conf` et de la ligne de commande.
-
-Si vous avez déjà un serveur Linux allumé en permanence, CUPS est un très bon choix.
-</details>
-
-### Comment ça marche
-
-```
- iPhone / Android ──(1) Bonjour/mDNS : « il y a une imprimante ici »──▶ (tout le réseau)
-        │
-        └──(2) IPP sur le port 631 : document PDF / image ──▶ USB AirPrint (PC)
-                                                                  │ (3) conversion en pages
-                                                                  ▼
-                                                          pilote Windows ──USB──▶ 🖨️
-```
-
-### Depuis le code source
-
-```powershell
-python -m pip install -r requirements.txt
-python src\app.py                 # interface graphique
-python src\moteur.py              # serveur seul, en ligne de commande
-powershell -ExecutionPolicy Bypass -File build.ps1   # .exe + installateur (PyInstaller + Inno Setup 6)
-```
 
 ---
 
@@ -237,6 +127,116 @@ python -m pip install -r requirements.txt
 python src\app.py                 # graphical interface
 python src\moteur.py              # server only, command line
 powershell -ExecutionPolicy Bypass -File build.ps1   # .exe + installer (PyInstaller + Inno Setup 6)
+```
+
+---
+
+## 🇫🇷 Français
+
+Votre imprimante n'a pas le Wi-Fi ? **USB AirPrint** transforme le PC Windows auquel elle est branchée en serveur d'impression. L'imprimante apparaît alors directement dans le menu **Imprimer** des iPhone et iPad (AirPrint), des Mac, et des téléphones Android (service d'impression par défaut / Mopria). Pas d'appli à installer sur les téléphones, pas de configuration.
+
+<p align="center">
+  <img src="docs/screenshots/app-fr.png" width="420" alt="Fenêtre de USB AirPrint">
+</p>
+
+### Fonctionnalités
+
+- 📱 **Visible sur iPhone, iPad, Mac et Android** : l'imprimante est annoncée sur le réseau comme une vraie imprimante AirPrint / Mopria.
+- 🖨️ **Fonctionne avec toutes les imprimantes** installées sur Windows (USB ou autre). La couleur, le recto-verso, les marges et la marque sont lus dans le pilote, sans aucun réglage.
+- 📄 **PDF, photos, pages web, documents** : tout ce que le téléphone sait imprimer (PDF, JPEG, PNG, raster Apple URF et PWG).
+- 🪟 **Fenêtre simple** : choix de l'imprimante, nom affiché sur les téléphones, derniers travaux.
+- 🔽 **Discret** : se cache dans la zone de notification (à côté de l'horloge) et peut se lancer avec Windows.
+- 🔁 **Robuste** : se réannonce tout seul si l'adresse IP du PC change.
+- 🌍 **9 langues** : français, anglais, allemand, espagnol, italien, portugais, chinois, japonais et arabe. La langue de Windows est détectée à l'installation, avec l'anglais par défaut si elle n'est pas traduite.
+
+### Installation
+
+1. Téléchargez **`USB-AirPrint-Setup-x.y.z.exe`** dans les [Releases](https://github.com/starlyner-boop/usb-airprint/releases/latest).
+2. Lancez-le. Si Windows affiche « Windows a protégé votre ordinateur », cliquez sur **Informations complémentaires → Exécuter quand même**. Le programme n'est pas signé numériquement, c'est normal pour un projet open source.
+3. Choisissez le dossier d'installation, puis les options :
+
+| Dossier d'installation | Options |
+|---|---|
+| <img src="docs/screenshots/setup-1-dossier-fr.png" width="400"> | <img src="docs/screenshots/setup-2-options-fr.png" width="400"> |
+
+- **Pare-feu Windows** : ouvre automatiquement les ports nécessaires (TCP 631 pour l'impression, UDP 5353 pour la découverte), uniquement sur les réseaux privés.
+- **Démarrage avec Windows** : USB AirPrint se lance caché dans la zone de notification.
+
+> Une version **portable** (`.zip`, sans installation) est aussi disponible. Dans ce cas, ouvrez le pare-feu vous-même (voir [Dépannage](#dépannage)).
+
+### Utilisation
+
+1. Dans USB AirPrint, vérifiez que la bonne imprimante est choisie et que le partage est **actif** (pastille verte).
+2. Sur le téléphone, connecté **au même réseau** : **Partager → Imprimer**, puis choisissez l'imprimante.
+   - **iPhone / iPad** : elle apparaît directement.
+   - **Android** : activez si besoin *Paramètres → Impression → Service d'impression par défaut*.
+3. Pour masquer la fenêtre, cliquez sur **Masquer dans la zone de notification** ou fermez-la simplement. Pour la rouvrir, faites un double-clic sur l'icône près de l'horloge (ouvrez la flèche **^** si elle est cachée).
+
+### Dépannage
+
+<details>
+<summary><b>L'imprimante n'apparaît pas sur le téléphone</b></summary>
+
+- Le PC et le téléphone doivent être sur le **même réseau** : pas de Wi-Fi « invité », et l'isolation des clients doit être désactivée sur la box.
+- Le réseau Windows doit être en **Réseau privé** : *Paramètres → Réseau et Internet → Propriétés*.
+- Si vous n'avez pas coché l'option pare-feu, exécutez dans PowerShell **en administrateur** :
+  ```powershell
+  New-NetFirewallRule -DisplayName "AirPrint IPP" -Direction Inbound -Protocol TCP -LocalPort 631 -Action Allow -Profile Private
+  New-NetFirewallRule -DisplayName "AirPrint mDNS" -Direction Inbound -Protocol UDP -LocalPort 5353 -Action Allow -Profile Private
+  ```
+- Désactivez puis réactivez le Wi-Fi du téléphone pour vider son cache.
+</details>
+
+<details>
+<summary><b>« Le port 631 est déjà utilisé »</b></summary>
+
+Un autre serveur d'impression tourne déjà sur le PC, par exemple une autre copie d'USB AirPrint ou un logiciel de partage d'imprimante. Fermez-le, puis cliquez sur **Démarrer le partage**.
+</details>
+
+<details>
+<summary><b>Recto-verso</b></summary>
+
+Le recto-verso est proposé si le pilote le gère. Sur les imprimantes sans recto-verso automatique, comme la HP LaserJet M28, le pilote peut demander de retourner les feuilles à la main.
+</details>
+
+<details>
+<summary><b>Journal</b></summary>
+
+Le journal se trouve dans `%APPDATA%\USB-AirPrint\journal.log`.
+</details>
+
+### FAQ
+
+<details>
+<summary><b>Pourquoi ne pas utiliser CUPS ?</b></summary>
+
+[CUPS](https://openprinting.github.io/cups/) (avec Avahi) fait la même chose, mais seulement sous **Linux et macOS**, souvent sur un Raspberry Pi branché à l'imprimante. USB AirPrint vise le cas où l'imprimante est branchée sur un **PC Windows** :
+
+- pas de machine en plus à acheter ni à configurer ;
+- pas besoin de pilote Linux, souvent introuvable pour les imprimantes « Windows uniquement » : c'est **le pilote Windows déjà installé** qui imprime ;
+- un installeur et une fenêtre, au lieu de `cupsd.conf` et de la ligne de commande.
+
+Si vous avez déjà un serveur Linux allumé en permanence, CUPS est un très bon choix.
+</details>
+
+### Comment ça marche
+
+```
+ iPhone / Android ──(1) Bonjour/mDNS : « il y a une imprimante ici »──▶ (tout le réseau)
+        │
+        └──(2) IPP sur le port 631 : document PDF / image ──▶ USB AirPrint (PC)
+                                                                  │ (3) conversion en pages
+                                                                  ▼
+                                                          pilote Windows ──USB──▶ 🖨️
+```
+
+### Depuis le code source
+
+```powershell
+python -m pip install -r requirements.txt
+python src\app.py                 # interface graphique
+python src\moteur.py              # serveur seul, en ligne de commande
+powershell -ExecutionPolicy Bypass -File build.ps1   # .exe + installateur (PyInstaller + Inno Setup 6)
 ```
 
 ---
