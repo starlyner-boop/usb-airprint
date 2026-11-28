@@ -76,6 +76,10 @@ TEXTES = {
         "on": "actif",
         "off": "arrêté",
         "pages": "{} p.",
+        "archive": "Garder une copie de chaque document imprimé",
+        "archive_change": "Changer…",
+        "archive_open": "Ouvrir le dossier",
+        "archive_title": "Dossier où garder les documents imprimés",
     },
     "en": {
         "st_on": "Sharing on — visible on iPhone, iPad, Mac and Android",
@@ -104,6 +108,10 @@ TEXTES = {
         "on": "on",
         "off": "off",
         "pages": "{} p.",
+        "archive": "Keep a copy of every printed document",
+        "archive_change": "Change…",
+        "archive_open": "Open folder",
+        "archive_title": "Folder for printed documents",
     },
     "de": {
         "st_on": "Freigabe aktiv – sichtbar auf iPhone, iPad, Mac und Android",
@@ -132,6 +140,10 @@ TEXTES = {
         "on": "aktiv",
         "off": "beendet",
         "pages": "{} S.",
+        "archive": "Eine Kopie jedes gedruckten Dokuments behalten",
+        "archive_change": "Ändern…",
+        "archive_open": "Ordner öffnen",
+        "archive_title": "Ordner für gedruckte Dokumente",
     },
     "es": {
         "st_on": "Compartiendo — visible en iPhone, iPad, Mac y Android",
@@ -160,6 +172,10 @@ TEXTES = {
         "on": "activo",
         "off": "detenido",
         "pages": "{} pág.",
+        "archive": "Guardar una copia de cada documento impreso",
+        "archive_change": "Cambiar…",
+        "archive_open": "Abrir carpeta",
+        "archive_title": "Carpeta para los documentos impresos",
     },
     "it": {
         "st_on": "Condivisione attiva — visibile su iPhone, iPad, Mac e Android",
@@ -188,6 +204,10 @@ TEXTES = {
         "on": "attiva",
         "off": "interrotta",
         "pages": "{} pag.",
+        "archive": "Conserva una copia di ogni documento stampato",
+        "archive_change": "Cambia…",
+        "archive_open": "Apri cartella",
+        "archive_title": "Cartella per i documenti stampati",
     },
     "pt": {
         "st_on": "Compartilhamento ativo — visível em iPhone, iPad, Mac e Android",
@@ -216,6 +236,10 @@ TEXTES = {
         "on": "ativo",
         "off": "parado",
         "pages": "{} pág.",
+        "archive": "Manter uma cópia de cada documento impresso",
+        "archive_change": "Alterar…",
+        "archive_open": "Abrir pasta",
+        "archive_title": "Pasta para os documentos impressos",
     },
     "zh": {
         "st_on": "共享已开启 — iPhone、iPad、Mac 和 Android 均可见",
@@ -244,6 +268,10 @@ TEXTES = {
         "on": "已开启",
         "off": "已停止",
         "pages": "{} 页",
+        "archive": "保留每份已打印文档的副本",
+        "archive_change": "更改…",
+        "archive_open": "打开文件夹",
+        "archive_title": "已打印文档的保存文件夹",
     },
     "ja": {
         "st_on": "共有中 — iPhone、iPad、Mac、Android から利用できます",
@@ -272,6 +300,10 @@ TEXTES = {
         "on": "共有中",
         "off": "停止",
         "pages": "{} ページ",
+        "archive": "印刷したすべての文書のコピーを保存する",
+        "archive_change": "変更…",
+        "archive_open": "フォルダーを開く",
+        "archive_title": "印刷した文書の保存先フォルダー",
     },
     "ar": {
         "st_on": "المشاركة مفعّلة — مرئية على iPhone وiPad وMac وAndroid",
@@ -300,6 +332,10 @@ TEXTES = {
         "on": "مفعّلة",
         "off": "متوقفة",
         "pages": "{} صفحة",
+        "archive": "الاحتفاظ بنسخة من كل مستند مطبوع",
+        "archive_change": "تغيير…",
+        "archive_open": "فتح المجلد",
+        "archive_title": "مجلد المستندات المطبوعة",
     },
 }
 LANGUES = tuple(TEXTES)
@@ -530,6 +566,21 @@ class Application:
         ttk.Checkbutton(opts, text=t["totray"], variable=self.var_zone,
                         command=self.basculer_zone).pack(anchor=debut, pady=(2, 0))
 
+        # Copie des documents imprimés
+        self.var_archive = tk.BooleanVar(value=self.config.get("archive_active", False))
+        ttk.Checkbutton(opts, text=t["archive"], variable=self.var_archive,
+                        command=self.basculer_archive).pack(anchor=debut, pady=(2, 0))
+        ligne_archive = ttk.Frame(opts)
+        ligne_archive.pack(fill="x", padx=(0, 24) if rtl else (24, 0))
+        self.lbl_archive = ttk.Label(ligne_archive, text="", style="Petit.TLabel")
+        self.lbl_archive.pack(side=gauche)
+        for texte, action in ((t["archive_open"], self.ouvrir_archive), (t["archive_change"], self.choisir_archive)):
+            l = tk.Label(ligne_archive, text=texte, fg=BLEU, bg=FOND, cursor="hand2",
+                         font=self.police(9) + ("underline",))
+            l.pack(side=droite, padx=(0, 10) if rtl else (10, 0))
+            l.bind("<Button-1>", lambda e, a=action: a())
+        self.maj_archive()
+
         # Pied
         pied = ttk.Frame(cadre)
         pied.pack(fill="x", pady=(14, 0))
@@ -682,6 +733,53 @@ class Application:
 
     def basculer_demarrage_auto(self):
         regler_demarrage_auto(self.var_auto.get())
+
+    # --- copie des documents imprimés --------------------------------------
+    def dossier_archive(self) -> Path:
+        if self.config.get("archive_dossier"):
+            return Path(self.config["archive_dossier"])
+        try:
+            from win32com.shell import shell, shellcon
+            documents = Path(shell.SHGetFolderPath(0, shellcon.CSIDL_PERSONAL, None, 0))
+        except Exception:  # noqa: BLE001
+            documents = Path.home() / "Documents"
+        return documents / NOM_APP
+
+    def maj_archive(self):
+        """Applique l'option au moteur (sans redémarrer le partage) et affiche le dossier."""
+        dossier = str(self.dossier_archive())
+        moteur.CONFIG["archive"] = dossier if self.var_archive.get() else ""
+        # Chemin raccourci pour ne pas élargir la fenêtre : « …\Documents\USB AirPrint »
+        court = dossier
+        if len(court) > 34:
+            p = Path(dossier)
+            court = "…\\" + (p.parent.name + "\\" if p.parent.name else "") + p.name
+            if len(court) > 34:
+                court = "…" + dossier[-33:]
+        self.lbl_archive.configure(text=court, foreground=TEXTE if self.var_archive.get() else GRIS)
+
+    def basculer_archive(self):
+        self.config["archive_active"] = self.var_archive.get()
+        self.sauver_config()
+        self.maj_archive()
+
+    def choisir_archive(self):
+        from tkinter import filedialog
+        actuel = self.dossier_archive()
+        choix = filedialog.askdirectory(parent=self.root, title=self.t["archive_title"],
+                                        initialdir=str(actuel if actuel.exists() else actuel.parent))
+        if not choix:
+            return
+        self.config["archive_dossier"] = str(Path(choix))
+        self.config["archive_active"] = True  # choisir un dossier active l'option
+        self.var_archive.set(True)
+        self.sauver_config()
+        self.maj_archive()
+
+    def ouvrir_archive(self):
+        dossier = self.dossier_archive()
+        dossier.mkdir(parents=True, exist_ok=True)
+        os.startfile(dossier)
 
     def basculer_zone(self):
         self.config["fermer_vers_zone"] = self.var_zone.get()

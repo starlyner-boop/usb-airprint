@@ -21,6 +21,7 @@ import datetime as dt
 import io
 import itertools
 import queue
+import re
 import socket
 import struct
 import sys
@@ -28,6 +29,7 @@ import threading
 import time
 import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
 
 import pypdfium2 as pdfium
 import win32gui
@@ -36,7 +38,7 @@ import win32ui
 from PIL import Image, ImageWin
 from zeroconf import IPVersion, ServiceInfo, Zeroconf
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
 
 # ---------------------------------------------------------------------------
 # État global
@@ -50,6 +52,7 @@ CONFIG = {
     "uuid": "",
     "sortie_test": "",      # si défini : le travail est écrit dans ce fichier (tests)
     "dpi": 300,
+    "archive": "",          # dossier où garder une copie de chaque document reçu ("" = désactivé)
 }
 CAPS = {"couleur": False, "recto_verso": False, "fabricant": "", "modele": "",
         "marges": (423, 423, 423, 423), "port": ""}  # marges : gauche, haut, droite, bas (1/100 mm)
@@ -434,6 +437,7 @@ class Travail:
         self.pages = 0
         self.erreur = ""
         self.heure = dt.datetime.now()
+        self.archive = ""      # chemin de la copie gardée, s'il y en a une
 
     def attributs(self, hote: str):
         return [
@@ -618,8 +622,50 @@ def _creer_dc(t: Travail):
     return dc
 
 
-def imprimer(t: Travail):
-    pages = list(pages_document(t.document, t.format, t.couleur))
+# ---------------------------------------------------------------------------
+# Copie des documents reçus (option « Garder une copie »)
+# ---------------------------------------------------------------------------
+
+EXTENSIONS = {"application/pdf": ".pdf", "image/jpeg": ".jpg", "image/png": ".png"}
+
+
+def nom_de_fichier(nom: str) -> str:
+    """Nom de document reçu du téléphone -> nom de fichier Windows valide, sans extension."""
+    nom = re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", nom or "")
+    nom = re.sub(r"\.(pdf|jpe?g|png|heic|docx?|xlsx?|pptx?|txt|html?)$", "", nom.strip(), flags=re.I)
+    return nom.strip(" .")[:100] or "Document"
+
+
+def archiver(t: Travail, pages: list | None) -> Path:
+    """Enregistre le document dans le dossier d'archive. Les PDF et les photos sont gardés
+    tels quels ; les images « raster » envoyées par iOS / Android sont réunies en un PDF."""
+    dossier = Path(CONFIG["archive"])
+    dossier.mkdir(parents=True, exist_ok=True)
+    format_ = detecter_format(t.document, t.format)
+    if format_ in EXTENSIONS:
+        ext, donnees = EXTENSIONS[format_], t.document
+    else:
+        if not pages:
+            raise ValueError("aucune page à enregistrer")
+        images = [p.convert("RGB") if p.mode not in ("L", "RGB") else p for p in pages]
+        tampon = io.BytesIO()
+        images[0].save(tampon, "PDF", save_all=True, append_images=images[1:], resolution=CONFIG["dpi"])
+        ext, donnees = ".pdf", tampon.getvalue()
+    base = f"{t.heure:%Y-%m-%d %H-%M-%S} - {nom_de_fichier(t.nom)}"
+    chemin = dossier / (base + ext)
+    n = 2
+    while chemin.exists():
+        chemin = dossier / f"{base} ({n}){ext}"
+        n += 1
+    temporaire = chemin.with_name(chemin.name + ".part")
+    temporaire.write_bytes(donnees)
+    temporaire.replace(chemin)
+    return chemin
+
+
+def imprimer(t: Travail, pages: list | None = None):
+    if pages is None:
+        pages = list(pages_document(t.document, t.format, t.couleur))
     if not pages:
         raise ValueError("document vide")
     recto_verso = CAPS["recto_verso"] and t.cotes != "one-sided"
@@ -659,7 +705,14 @@ def ouvrier():
             continue
         t.etat, t.raison = 5, "job-printing"
         try:
-            imprimer(t)
+            pages = list(pages_document(t.document, t.format, t.couleur))
+            if CONFIG["archive"]:
+                try:
+                    t.archive = str(archiver(t, pages))
+                    journal(f"Copie gardée : {t.archive}")
+                except Exception as e:  # noqa: BLE001  (la copie ne doit jamais empêcher l'impression)
+                    journal(f"ERR  copie de « {t.nom} » impossible : {e}")
+            imprimer(t, pages)
             t.etat, t.raison = 9, "job-completed-successfully"
             journal(f"OK   « {t.nom} » : {t.pages} page(s) ({t.source})")
         except Exception as e:  # noqa: BLE001

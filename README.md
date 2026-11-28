@@ -37,6 +37,7 @@ Your printer has no Wi-Fi? **USB AirPrint** turns the Windows PC it's plugged in
 - 🪟 **Simple window**: pick the printer, set the name shown on phones, see recent jobs.
 - 🔽 **Stays out of the way**: hides in the notification area (next to the clock) and can start with Windows.
 - 🔁 **Robust**: re-advertises itself if the PC's IP address changes.
+- 🗂️ **Keeps a copy of what you print** (optional): every document sent from a phone is also saved to a folder of your choice. PDFs and photos are kept exactly as sent.
 - 🌍 **9 languages**: English, French, German, Spanish, Italian, Portuguese, Chinese, Japanese and Arabic. The Windows language is detected at install time, falling back to English if it isn't translated.
 
 ### Installation
@@ -61,6 +62,10 @@ Your printer has no Wi-Fi? **USB AirPrint** turns the Windows PC it's plugged in
    - **iPhone / iPad**: it shows up right away.
    - **Android**: if needed, enable *Settings → Printing → Default Print Service*.
 3. To hide the window, click **Hide to notification area** or just close it. To bring it back, double-click the icon next to the clock (open the **^** arrow if it's hidden).
+4. *(Optional)* Tick **Keep a copy of every printed document** to save each print in a folder (`Documents\USB AirPrint` by default; **Change…** picks another one).
+   - Files are named by date and document name, for example `2026-11-28 08-06-23 - Train ticket.pdf`. Nothing is ever overwritten.
+   - PDFs and photos are saved exactly as the phone sent them. Pages sent as raster images (sometimes the case on iPhone/Android) are combined into one PDF.
+   - A missing folder (unplugged USB drive…) never blocks printing: the error just goes to the log.
 
 ### Troubleshooting
 
@@ -147,6 +152,7 @@ Votre imprimante n'a pas le Wi-Fi ? **USB AirPrint** transforme le PC Windows au
 - 🪟 **Fenêtre simple** : choix de l'imprimante, nom affiché sur les téléphones, derniers travaux.
 - 🔽 **Discret** : se cache dans la zone de notification (à côté de l'horloge) et peut se lancer avec Windows.
 - 🔁 **Robuste** : se réannonce tout seul si l'adresse IP du PC change.
+- 🗂️ **Garde une copie de ce que vous imprimez** (en option) : chaque document envoyé depuis un téléphone est aussi enregistré dans le dossier de votre choix. Les PDF et les photos sont gardés tels quels.
 - 🌍 **9 langues** : français, anglais, allemand, espagnol, italien, portugais, chinois, japonais et arabe. La langue de Windows est détectée à l'installation, avec l'anglais par défaut si elle n'est pas traduite.
 
 ### Installation
@@ -171,6 +177,10 @@ Votre imprimante n'a pas le Wi-Fi ? **USB AirPrint** transforme le PC Windows au
    - **iPhone / iPad** : elle apparaît directement.
    - **Android** : activez si besoin *Paramètres → Impression → Service d'impression par défaut*.
 3. Pour masquer la fenêtre, cliquez sur **Masquer dans la zone de notification** ou fermez-la simplement. Pour la rouvrir, faites un double-clic sur l'icône près de l'horloge (ouvrez la flèche **^** si elle est cachée).
+4. *(En option)* Cochez **Garder une copie de chaque document imprimé** pour enregistrer chaque impression dans un dossier (`Documents\USB AirPrint` par défaut ; **Changer…** pour en choisir un autre).
+   - Les fichiers sont nommés par date et nom du document, par exemple `2026-11-28 08-06-23 - Billet de train.pdf`. Rien n'est jamais écrasé.
+   - Les PDF et les photos sont gardés exactement tels que le téléphone les a envoyés. Les pages envoyées sous forme d'images « raster » (parfois le cas sur iPhone/Android) sont réunies en un seul PDF.
+   - Un dossier introuvable (clé USB débranchée…) ne bloque jamais l'impression : l'erreur est simplement notée dans le journal.
 
 ### Dépannage
 

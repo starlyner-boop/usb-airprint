@@ -14,7 +14,7 @@ python -m PyInstaller --noconfirm --clean --windowed --onedir `
     --add-data "assets;assets" `
     --hidden-import pystray._win32 `
     --version-file installer\version_info.txt `
-    --distpath dist --workpath build `
+    --distpath build\dist --workpath build\work `
     src\app.py
 if ($LASTEXITCODE) { throw "PyInstaller a échoué" }
 
@@ -25,5 +25,5 @@ if (-not $iscc) { throw "Inno Setup 6 introuvable (winget install JRSoftware.Inn
 & $iscc /Qp "/DAppVersion=$version" installer\usb-airprint.iss
 if ($LASTEXITCODE) { throw "Inno Setup a échoué" }
 
-Compress-Archive -Path dist\USB-AirPrint\* -DestinationPath "dist\USB-AirPrint-$version-portable.zip" -Force
+Compress-Archive -Path build\dist\USB-AirPrint\*-DestinationPath "dist\USB-AirPrint-$version-portable.zip" -Force
 Get-ChildItem dist -File | Format-Table Name, @{n='Mo'; e={[math]::Round($_.Length / 1MB, 1)}}
